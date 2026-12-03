@@ -1,18 +1,13 @@
 
-# Dependências
 node_modules/
 
-# Variáveis de ambiente
 .env
 .env.*
 !.env.example
 
-# Chaves privadas e credenciais
 config/serviceAccountKey.json
 
-# Logs
 *.log
 
-# Sistema operacional
 .DS_Store
 Thumbs.db
