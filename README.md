@@ -8,7 +8,7 @@ O projeto utiliza Docker para execução do PostgreSQL e Firebase para autentica
 
 - Node.js
 - Express.js
-- PostgreSQL 16
+- PostgreSQL
 - Docker
 - Firebase Authentication
 - Firebase Admin SDK
