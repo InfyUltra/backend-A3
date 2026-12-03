@@ -42,54 +42,87 @@ O banco de dados utilizado é "faculdade", com tabelas destinadas ao gerenciamen
 
 É necessário ter instalado:
 
-- [Node.js](https://nodejs.org/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [Git](https://git-scm.com/)
-- Um projeto configurado no Firebase.
+Node.js
+
+Docker Desktop
+
+Git
+
+Um projeto configurado no Firebase.
 
 # 2. Clonar o repositório
 
 git clone https://github.com/InfyUltra/backend-A3.git
 
-# 3. Instalar as dependências
+Entre na pasta do projeto:
 
-npm install
+cd backend-A3
 
+# 3. Configurar as variáveis de ambiente
 
-# 4. Configurar as variáveis de ambiente
+Crie um arquivo chamado .env na raiz do projeto, utilizando o .env.example como referência.
 
-Crie um ".env" na raiz do projeto, utilizando o ".env.example" como referência.
+# 3.1 Variáveis relacionadas ao Firebase:
 
-Variáveis relacionadas ao Firebase:
+FIREBASE_API_KEY: Firebase Console → Configurações do projeto → Geral → Seus apps.
 
-FIREBASE_API_KEY= Firebase Console -> Configurações do projeto -> Geral -> Seus apps.
-FIREBASE_PROJECT_ID= Firebase Console -> Configurações do projeto -> Geral -> ID do projeto.
-FIREBASE_CLIENT_EMAIL= Arquivo JSON da conta de serviço do Firebase (client_email).
-FIREBASE_PRIVATE_KEY= Arquivo JSON da conta de serviço do Firebase (private_key).
+FIREBASE_PROJECT_ID: Firebase Console → Configurações do projeto → Geral → ID do projeto.
+
+FIREBASE_CLIENT_EMAIL: Arquivo JSON da conta de serviço do Firebase (client_email).
+
+FIREBASE_PRIVATE_KEY: Arquivo JSON da conta de serviço do Firebase (private_key).
 
 Preencha os valores com as credenciais correspondentes ao projeto Firebase.
 
-As outras variáveis necessárias devem seguir o exemplo do ".env.example".
+# 3.2 Variáveis relacionadas ao PostgreSQL:
 
-POSTGRES_USER= Escolha um nome de usuário para o PostgreSQL.
-POSTGRES_PASSWORD= Crie uma senha para o usuário do PostgreSQL.
-POSTGRES_DB= Escolha o nome do banco de dados, por exemplo, faculdade.
-DB_HOST= Utilize "localhost" na configuração atual.
-DB_PORT= Utilize "5432", porta configurada no Docker Compose.
+POSTGRES_USER: Escolha um nome de usuário, por exemplo, postgres.
 
-# 5. Iniciar o banco de dados
+POSTGRES_PASSWORD: Crie uma senha para o usuário do PostgreSQL.
 
-Inicie o Docker Desktop e logo após utilize:
+POSTGRES_DB: Escolha o nome do banco de dados, por exemplo, faculdade.
+
+# 3.3 Variáveis de conexão com o banco:
+
+DB_HOST: Utilize localhost na configuração atual.
+
+DB_PORT: Utilize 5432, porta configurada no Docker Compose.
+
+# 4. Iniciar o banco de dados
+
+Inicie o Docker Desktop na pasta do projeto, execute:
 
 docker compose up -d
 
-Esse comando inicia os serviços do "docker-compose.yml".
+Esse comando inicia o PostgreSQL utilizando as configurações do docker-compose.yml e as variáveis do .env.
 
-# 6. Iniciar a API
+# 5. Instalar as dependências
 
-npm.cmd start
+Execute:
 
-Após a iniciar, a API estará disponível na porta configurada no projeto.
+npm install
+
+Esse comando instala as dependências necessárias para executar a API.
+
+# 6. Criar as tabelas do banco de dados
+
+É necessário executar o arquivo database/init.sql para criar as tabelas do projeto.
+
+Get-Content .\database\init.sql | docker compose exec -T postgres psql -U postgres -d faculdade
+
+Substitua postgres e faculdade pelos valores configurados em POSTGRES_USER e POSTGRES_DB.
+
+# 7. Iniciar a API
+
+npm start
+
+Após a iniciar, a API estará disponível em:
+
+http://localhost:3000
+
+Para testar a conexão utilize:
+
+GET http://localhost:3000/teste-banco
 
 # Autenticação
 
